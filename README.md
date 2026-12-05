@@ -38,6 +38,8 @@ The Raptor header still contains configure-time placeholders such as `@RAPTOR_VE
 
 ## Documentation
 
+For development guidance, see [AGENTS.md](AGENTS.md), [BUILD.md](BUILD.md), [CONTRIBUTING.md](CONTRIBUTING.md) and [ARCHITECTURE.md](ARCHITECTURE.md). These describe the shared library boundaries, consumer integration and compatibility requirements.
+
 [Doxyfile](Doxyfile) contains the historical **WinStructured 1.10** documentation configuration. It refers to sibling `..\c` and `..\cpp` source directories and a `werrlog.hpp` input absent from this checkout. Update its input paths for the source layout being documented before generating documentation. Individual headers also contain usage comments.
 
 ## Provenance and licensing
