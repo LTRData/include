@@ -42,15 +42,19 @@ The Raptor header still contains configure-time placeholders such as `@RAPTOR_VE
 
 ## Provenance and licensing
 
-This is a collection of material from several sources, with no repository-wide license file. Preserve the notices in the files you use and check the terms for those specific files and their linked implementations.
+This repository is the header part of the WinStructured library and related Windows portability material. The companion [libsrc repository](https://github.com/LTRData/libsrc) contains non-inline implementations, intended to be selected by consuming projects. The POSIX compatibility headers redirect includes, supply compatible declarations, or adapt Windows APIs for porting individual programs; they do not promise complete POSIX semantics.
 
-Examples of notices already present:
+There is intentionally no repository-wide license grant. Original WinStructured and portability headers carry the complete MIT notice in each file so that the notice accompanies individual copies. Existing authorship dates remain intact. Check the actual file's notice, as well as the terms of any separately compiled implementation and dependencies.
 
-| Files | Recorded provenance or terms |
+| Files | Provenance and licensing treatment |
 | --- | --- |
-| [winstrct.h](winstrct.h), [winstrct.hpp](winstrct.hpp) | Olof Lagerkvist's WinStructured helpers |
-| [bjy/ntdll.h](bjy/ntdll.h) | Bang Jun-Young; redistribution conditions include an advertising acknowledgement |
-| [bzlib.h](bzlib.h) | Julian Seward's bzip2/libbzip2 header and its redistribution notice |
-| [raptor2/raptor2.h](raptor2/raptor2.h) | David Beckett / University of Bristol; lists LGPL, GPL and Apache licensing alternatives |
-| [sys/cdefs.h](sys/cdefs.h), [machine/_types.h](machine/_types.h) | Berkeley/FreeBSD-derived headers with embedded notices |
-| [minwcrtlib.h](minwcrtlib.h) | Carries a Microsoft Corporation copyright notice |
+| `w*.h`, `w*.hpp`, `ntfileio.hpp`, `spsleep.h`, `tcproute.hpp` | Original WinStructured helpers; MIT |
+| `arraynew.h`, `libiberty.h`, `stdint.h`, `strsep.h`, `sys/limits.h`, `sys/mman.h`, `sys/resource.h`, `sys/time.h`, `termios.h`, `unistd.h` | Original compatibility and porting material; MIT |
+| `ntdll.h` | Native Windows interface declarations maintained through research, reverse engineering, documentation and examples; MIT for original contributions only |
+| `minwcrtlib.h` | Legacy crtdll.dll interface declarations and adaptations; existing Microsoft copyright notice retained; MIT for original contributions only |
+| `bjy/ntdll.h` | Bang Jun-Young; existing redistribution conditions, including advertising acknowledgement, retained |
+| `bzlib.h` | Julian Seward; existing bzip2 redistribution notice retained |
+| `err.h`, `getopt.h`, `machine/_limits.h`, `machine/_types.h`, `machine/param.h`, `sys/_types.h`, `sys/cdefs.h`, `sys/param.h`, `sys/syslimits.h` | Berkeley/FreeBSD and other recorded contributors; existing notices retained |
+| `raptor2/raptor2.h` | David Beckett / University of Bristol; LGPL, GPL and Apache alternatives in the existing notice; consult the upstream package for its referenced full license texts |
+
+The two system-interface headers are maintained to match the binary interfaces of the intended DLLs, not necessarily the latest SDK headers. Their provenance statements do not establish redistribution permission for material originating elsewhere. Preserve existing third-party notices and terms. Empty compatibility placeholders remain empty and are not represented as API implementations.
